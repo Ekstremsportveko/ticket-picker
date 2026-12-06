@@ -84,9 +84,12 @@ main .wrap{padding-block:32px 64px}
 .acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-top:6px}
 .acts button{width:100%;min-height:60px;padding:10px 14px;line-height:1.25;font-size:14px;letter-spacing:.06em;text-wrap:balance}
 .notify{min-height:48px;padding:0 20px;background:var(--tfg);color:var(--tbg);border:2px solid var(--tfg);font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
-.news{margin-top:28px;padding:20px;border:2px solid var(--ink);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px}
-.news p{margin:0;max-width:44ch}
-.news button{min-height:48px;padding:0 20px;background:var(--ink);color:var(--bg);border:0;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.news{margin-top:32px;padding:clamp(22px,5vw,36px);border:2px solid var(--ink);display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.news small{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+.news h3{margin:0;font-size:clamp(24px,4.4vw,34px);line-height:1.05;font-weight:700;text-transform:uppercase;letter-spacing:-.01em;text-wrap:balance}
+.news p{margin:0;max-width:48ch;font-size:17px;color:var(--muted)}
+.news button{margin-top:6px;min-height:52px;padding:0 24px;background:var(--accent);color:#fff;border:2px solid var(--accent);font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.news button:hover{background:transparent;color:var(--accent)}
 .again{min-height:48px;padding:0 20px;background:transparent;color:inherit;border:2px solid currentColor;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 .others{margin-top:28px}
 .others h3{margin:0 0 10px;font-size:15px;font-weight:700}
@@ -159,7 +162,7 @@ function renderR(id){
     '<div class="acts"><button type="button" class="notify" data-news>Get notified when tickets drop</button><button type="button" class="again" id="again">Take the quiz again</button></div></div></article>'+
     '<section class="others"><h3>Not quite you? The other passes</h3>'+
     ORDER.filter(k=>k!==id).map(k=>{const o=PASSES[k];return '<button type="button" class="row" data-p="'+k+'"><span class="n">'+esc(o.pass)+'</span><span class="v">'+esc(nok(o.price))+'</span><span class="p">'+esc(o.persona)+' · '+esc(o.tag)+'</span></button>';}).join('')+
-    '</section><div class="news"><p><strong>Tickets will be on sale in January.</strong> Sign up for our newsletter to be the first to know when they drop.</p><button type="button" data-news>Sign up for the newsletter</button></div>';
+    '</section><section class="news" aria-labelledby="nh"><small>Newsletter</small><h3 id="nh">Be the first to know</h3><p>Tickets will be on sale in January. Sign up for our newsletter to be the first to know when they drop.</p><button type="button" data-news>Sign up for the newsletter</button></section>';
   document.getElementById('rp').focus({preventScroll:true});
   app.scrollIntoView({block:'start',behavior:'smooth'});
 }
