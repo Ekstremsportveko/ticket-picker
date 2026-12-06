@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ESV Billettvelgar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: playful festival quiz, short and punchy like a Veko poster.
+   IDEA: a festival wristband/pass — four questions, then your personality card is "printed".
+   PICTURE: the question card itself, then the big pass card as the result.
+   COLOUR and TYPE: ESV black and white with red #E93F28; Space Grotesk, uppercase display.
+   LAYOUT: black band with title, one centred column with one question at a time, result card in its place. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#FFFFFF,#121212);--ink:light-dark(#111111,#F2F2EF);--muted:light-dark(#5E6366,#A6AAAD);
+  --line:light-dark(#E2E2DF,#2C2C2A);--soft:light-dark(#F5F5F3,#1C1C1B);--accent:light-dark(#E93F28,#F0533D);--band:#111111}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Space Grotesk",ui-sans-serif,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding-inline:max(16px,4vw)}
+button,a{font:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--band);color:#fff}
+header .wrap{padding-block:28px 34px;display:flex;flex-direction:column;gap:12px}
+.brand{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:13px;color:rgba(255,255,255,.75)}
+h1{margin:0;font-size:clamp(32px,6.5vw,52px);line-height:1.04;font-weight:700;letter-spacing:-.02em;text-transform:uppercase;text-wrap:balance}
+.lead{margin:0;max-width:52ch;color:rgba(255,255,255,.78)}
+</style>
+<header><div class="wrap">
+  <span class="brand">Ekstremsportveko 2027 · Voss</span>
+  <h1>Which Veko are you?</h1>
+  <p class="lead">Four quick questions. We'll match you with your Veko personality and the pass that fits it.</p>
+</div></header>
+
+<style>
+main .wrap{padding-block:32px 64px}
+.prog{display:flex;align-items:center;gap:12px;margin-bottom:20px;font-size:14px;color:var(--muted)}
+.dots{display:flex;gap:6px;flex:1}
+.dots i{height:6px;flex:1;background:var(--line)}
+.dots i.on{background:var(--ink)}
+.dots i.now{background:var(--accent)}
+.back{background:none;border:0;color:var(--ink);cursor:pointer;padding:10px 0;font-weight:600;font-size:14px;min-height:44px}
+.back[hidden]{display:none}
+.q h2{margin:0 0 20px;font-size:clamp(24px,4.4vw,34px);line-height:1.1;font-weight:700;text-transform:uppercase;letter-spacing:-.01em;text-wrap:balance}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:14px;width:100%;text-align:left;padding:16px 18px;min-height:60px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;font-size:17px;font-weight:500;line-height:1.3}
+.opt b{flex:none;display:grid;place-items:center;width:30px;height:30px;border:2px solid currentColor;font-size:14px}
+.opt:hover{border-color:var(--accent)}
+.opt[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+@media (prefers-reduced-motion:no-preference){.q{animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
+</style>
+<main><div class="wrap" id="app" aria-live="polite"></div></main>
+
+<style>
+.ticket{--tbg:#E93F28;--tfg:#FFFFFF;background:var(--tbg);color:var(--tfg);border:3px solid var(--tfg);box-shadow:0 0 0 6px var(--tbg),0 0 0 8px var(--ink);margin:8px;position:relative;overflow:hidden}
+.ticket[data-p=adventure]{--tbg:#FFFFFF;--tfg:#111111}
+.ticket[data-p=athlete]{--tbg:#111111;--tfg:#FFFFFF}
+.ticket[data-p=allin]{--tbg:#111111;--tfg:#D9B450}
+.ticket::after{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border:28px solid currentColor;border-radius:50%;opacity:.1;pointer-events:none}
+.stub{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:6px 16px;padding:clamp(20px,4.5vw,32px) clamp(22px,5vw,40px) 22px;border-bottom:3px dashed currentColor}
+.stub small,.card .who{display:block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.stub small{width:100%}
+.stub .pname{margin:0;font-size:clamp(34px,8vw,60px);line-height:.95;font-weight:700;text-transform:uppercase;letter-spacing:-.02em}
+.stub .price{font-size:22px;font-weight:700;white-space:nowrap;padding-bottom:4px}
+.card{padding:clamp(22px,5vw,40px);display:flex;flex-direction:column;gap:14px}
+.card .persona{margin:0;font-size:clamp(28px,6vw,44px);line-height:1;font-weight:700;text-transform:uppercase;letter-spacing:-.02em;text-wrap:balance}
+.card .tag{margin:0;font-size:20px;font-weight:600}
+.card .body{margin:0;max-width:56ch;font-size:17px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.again{min-height:48px;padding:0 20px;background:transparent;color:inherit;border:2px solid currentColor;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.others{margin-top:28px}
+.others h3{margin:0 0 10px;font-size:15px;font-weight:700}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:12px 0;border-top:1px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-bottom:0;color:var(--ink);text-align:left;cursor:pointer;min-height:44px}
+.row:last-child{border-bottom:1px solid var(--line)}
+.row .n{font-weight:600}
+.row .v{font-weight:600;white-space:nowrap}
+.row .p{grid-column:1/-1;font-size:14px;color:var(--muted)}
+.row:hover .n{color:var(--accent)}
+.small{margin:14px 0 0;font-size:13px;color:var(--muted)}
+</style>
+
+<script>
+{
+const PASSES={
+ festival:{pass:'Festival Pass',persona:'The Vibe Collector',tag:'Here for the people, music and memories.',
+  body:["You know what makes Veko special.","Good music, great people, spontaneous plans and unforgettable nights. You're here for the atmosphere and wouldn't miss it for anything."],
+  price:1890},
+ adventure:{pass:'Adventure Pass',persona:'The Thrill Seeker',tag:'Always up for something new.',
+  body:["Your comfort zone is getting a little boring.","You're curious, adventurous and always ready to try something different. If there's a new experience to be had, you're in."],
+  price:2190},
+ athlete:{pass:'Athlete Pass',persona:'The Extreme Athlete',tag:'Made for the extreme.',
+  body:["You're not just here to party or watch others have all the fun.","Extreme sports are your thing. Whether you're taking part in activities, practising your sport or pushing your limits, you want to be right in the middle of the action, participating in the action in more arenas than just the dance floor. You make Veko what it is."],
+  price:2390},
+ allin:{pass:'All-In Pass',persona:'The Veko Addict',tag:'Why choose when you can have it all?',
+  body:["You're not one to miss out.","Everything the Athlete Pass gives you, with the extras already sorted. With goodies like Camp and the Camp Shuttle Bus included in the price, you can spend less time planning and more time doing all that Veko has to offer. All in."],
+  price:2990}
+};
+const ORDER=['festival','adventure','athlete','allin'];
+/* Each answer is listed in pass order: festival, adventure, athlete, all-in. */
+const Q=[
+ ['What brings you to Veko?',['The festival atmosphere, music and people','Trying new activities and adventures','Taking part in extreme sports','Everything - I love Veko']],
+ ['What does your perfect Veko day look like?',['Hanging out with friends and enjoying the festival.','Trying new activities and exploring Voss.','Spending the day doing my favourite sport.','A full schedule packed with everything Veko has to offer.']],
+ ['What sounds most like you?',['Here for the vibes, music and good times','Always up for an adventure','An active participant who loves extreme sports',"I don't want to miss a thing"]],
+ ['What are you most excited about?',['Meeting people and enjoying the atmosphere','Discovering new activities','Doing my sport and being part of the action',"Experiencing everything Veko has to offer"]]
+];
+let A=[],step=0,shown=null;
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nok=n=>'NOK '+n.toLocaleString('en-US').replace(/,/g,' ');
+
+/* Most answers wins. On a tie, the answer to "What sounds most like you?" decides, then the latest answer among the tied passes. */
+function result(){
+  const c=[0,0,0,0];A.forEach(i=>c[i]++);
+  const max=Math.max(...c),tied=c.map((v,i)=>v===max?i:-1).filter(i=>i>=0);
+  if(tied.length===1)return ORDER[tied[0]];
+  if(tied.includes(A[2]))return ORDER[A[2]];
+  for(let k=A.length-1;k>=0;k--)if(tied.includes(A[k]))return ORDER[A[k]];
+  return ORDER[tied[0]];
+}
+
+function renderQ(){
+  const [h,opts]=Q[step];
+  app.innerHTML='<div class="prog"><button type="button" class="back" id="back"'+(step?'':' hidden')+'>← Back</button>'+
+    '<span>Question '+(step+1)+' of '+Q.length+'</span><span class="dots" aria-hidden="true">'+
+    Q.map((_,i)=>'<i class="'+(i<step?'on':i===step?'now':'')+'"></i>').join('')+'</span></div>'+
+    '<section class="q" aria-labelledby="qh"><h2 id="qh" tabindex="-1">'+esc(h)+'</h2><div class="opts">'+
+    opts.map((o,i)=>'<button type="button" class="opt" data-i="'+i+'" aria-pressed="'+(A[step]===i)+'"><b>'+'ABCD'[i]+'</b><span>'+esc(o)+'</span></button>').join('')+
+    '</div></section>';
+  const qh=document.getElementById('qh');if(step||A.length)qh.focus({preventScroll:true});
+}
+
+function renderR(id){
+  shown=id;const p=PASSES[id];
+  app.innerHTML='<article class="ticket" data-p="'+id+'" aria-labelledby="rp"><div class="stub"><small>Your pass</small>'+
+    '<h2 class="pname" id="rp" tabindex="-1">'+esc(p.pass)+'</h2><span class="price">'+esc(nok(p.price))+'</span></div>'+
+    '<div class="card"><span class="who">Your Veko personality</span>'+
+    '<p class="persona">'+esc(p.persona)+'</p><p class="tag">'+esc(p.tag)+'</p>'+
+    p.body.map(t=>'<p class="body">'+esc(t)+'</p>').join('')+
+    '<div class="acts"><button type="button" class="again" id="again">Take the quiz again</button></div></div></article>'+
+    '<section class="others"><h3>Not quite you? The other passes</h3>'+
+    ORDER.filter(k=>k!==id).map(k=>{const o=PASSES[k];return '<button type="button" class="row" data-p="'+k+'"><span class="n">'+esc(o.pass)+'</span><span class="v">'+esc(nok(o.price))+'</span><span class="p">'+esc(o.persona)+' · '+esc(o.tag)+'</span></button>';}).join('')+
+    '</section><p class="small">Tickets will be on sale in January.</p>';
+  document.getElementById('rp').focus({preventScroll:true});
+  app.scrollIntoView({block:'start',behavior:'smooth'});
+}
+
+app.addEventListener('click',e=>{
+  const o=e.target.closest('.opt');
+  if(o){A[step]=+o.dataset.i;A.length=step+1;
+    if(step<Q.length-1){step++;renderQ();}else renderR(result());return;}
+  if(e.target.closest('#back')){step=Math.max(0,step-1);renderQ();return;}
+  if(e.target.closest('#again')){A=[];step=0;shown=null;renderQ();document.getElementById('qh').focus({preventScroll:true});return;}
+  const r=e.target.closest('.row');if(r)renderR(r.dataset.p);
+});
+document.addEventListener('keydown',e=>{
+  if(shown||e.altKey||e.ctrlKey||e.metaKey)return;
+  const i='abcd1234'.indexOf(e.key.toLowerCase());if(i<0)return;
+  const b=app.querySelectorAll('.opt')[i%4];if(b)b.click();
+});
+renderQ();
+}
+</script>
+</body>
+</html>
