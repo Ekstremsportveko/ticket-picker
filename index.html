@@ -80,7 +80,8 @@ main .wrap{padding-block:32px 64px}
 .card .persona{margin:0;font-size:clamp(28px,6vw,44px);line-height:1;font-weight:700;text-transform:uppercase;letter-spacing:-.02em;text-wrap:balance}
 .card .tag{margin:0;font-size:20px;font-weight:600}
 .card .body{margin:0;max-width:56ch;font-size:17px}
-.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:10px;margin-top:6px}
+.acts button{width:100%;min-height:60px;padding:10px 14px;line-height:1.25;font-size:14px;letter-spacing:.06em;text-wrap:balance}
 .notify{min-height:48px;padding:0 20px;background:var(--tfg);color:var(--tbg);border:2px solid var(--tfg);font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 .news{margin-top:28px;padding:20px;border:2px solid var(--ink);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px}
 .news p{margin:0;max-width:44ch}
