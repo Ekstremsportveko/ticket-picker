@@ -24,6 +24,12 @@ button,a{font:inherit}
 :focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<!-- MailerLite Universal -->
+<script>
+(function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[]).push(arguments);},l=d.createElement(e),l.async=1,l.src=u,n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})(window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
+ml('account', '2837057');
+</script>
+<!-- End MailerLite Universal -->
 </head>
 <body>
 
@@ -75,6 +81,10 @@ main .wrap{padding-block:32px 64px}
 .card .tag{margin:0;font-size:20px;font-weight:600}
 .card .body{margin:0;max-width:56ch;font-size:17px}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.notify{min-height:48px;padding:0 20px;background:var(--tfg);color:var(--tbg);border:2px solid var(--tfg);font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
+.news{margin-top:28px;padding:20px;border:2px solid var(--ink);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px}
+.news p{margin:0;max-width:44ch}
+.news button{min-height:48px;padding:0 20px;background:var(--ink);color:var(--bg);border:0;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 .again{min-height:48px;padding:0 20px;background:transparent;color:inherit;border:2px solid currentColor;font-weight:700;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 .others{margin-top:28px}
 .others h3{margin:0 0 10px;font-size:15px;font-weight:700}
@@ -144,10 +154,10 @@ function renderR(id){
     '<div class="card"><span class="who">Your Veko personality</span>'+
     '<p class="persona">'+esc(p.persona)+'</p><p class="tag">'+esc(p.tag)+'</p>'+
     p.body.map(t=>'<p class="body">'+esc(t)+'</p>').join('')+
-    '<div class="acts"><button type="button" class="again" id="again">Take the quiz again</button></div></div></article>'+
+    '<div class="acts"><button type="button" class="notify" data-news>Get notified when tickets drop</button><button type="button" class="again" id="again">Take the quiz again</button></div></div></article>'+
     '<section class="others"><h3>Not quite you? The other passes</h3>'+
     ORDER.filter(k=>k!==id).map(k=>{const o=PASSES[k];return '<button type="button" class="row" data-p="'+k+'"><span class="n">'+esc(o.pass)+'</span><span class="v">'+esc(nok(o.price))+'</span><span class="p">'+esc(o.persona)+' · '+esc(o.tag)+'</span></button>';}).join('')+
-    '</section><p class="small">Tickets will be on sale in January.</p>';
+    '</section><div class="news"><p><strong>Tickets will be on sale in January.</strong> Sign up for our newsletter to be the first to know when they drop.</p><button type="button" data-news>Sign up for the newsletter</button></div>';
   document.getElementById('rp').focus({preventScroll:true});
   app.scrollIntoView({block:'start',behavior:'smooth'});
 }
@@ -157,6 +167,7 @@ app.addEventListener('click',e=>{
   if(o){A[step]=+o.dataset.i;A.length=step+1;
     if(step<Q.length-1){step++;renderQ();}else renderR(result());return;}
   if(e.target.closest('#back')){step=Math.max(0,step-1);renderQ();return;}
+  if(e.target.closest('[data-news]')){try{ml('show','l3mn3i',true);}catch(err){}return;}
   if(e.target.closest('#again')){A=[];step=0;shown=null;renderQ();document.getElementById('qh').focus({preventScroll:true});return;}
   const r=e.target.closest('.row');if(r)renderR(r.dataset.p);
 });
